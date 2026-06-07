@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Python考前速救</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f5f5f5;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:#222;padding:16px;max-width:680px;margin:0 auto}
+h1{font-size:24px;margin:4px 0 2px}
+.sub{color:#888;font-size:13px;margin-bottom:20px}
+
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.card h2{font-size:17px;margin-bottom:12px;font-weight:600}
+.card .exp{font-size:13px;color:#888;margin-bottom:8px}
+
+.code{background:#1e293b;color:#e2e8f0;border-radius:10px;padding:14px;font:13px/1.8 'Consolas','Courier New',monospace;overflow-x:auto;white-space:pre;margin:10px 0}
+.code .cm{color:#94a3b8;font-style:italic}
+.code .kw{color:#a5b4fc}
+.code .st{color:#34d399}
+.code .nm{color:#f472b6}
+
+.row{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee;font-size:14px;line-height:1.6}
+.row:last-child{border:none}
+.row .key{flex:0 0 95px;font-weight:600;color:#333}
+.row .val{flex:1;color:#555}
+
+.kw-inline{background:#eef2ff;color:#4338ca;border-radius:4px;padding:1px 5px;font-family:monospace;font-size:13px}
+
+/* 顶部红色 */
+.red-box{background:#fef2f2;border:2px solid #fca5a5;border-radius:14px;padding:18px;margin-bottom:14px}
+.red-box h2{color:#dc2626;font-size:17px;margin-bottom:6px}
+.red-box p{color:#7f1d1d;font-size:14px;line-height:1.7}
+
+/* 底部的黄色急救区 */
+.yellow-box{background:#fffbeb;border:2px solid #fcd34d;border-radius:14px;padding:18px;margin-bottom:14px}
+.yellow-box h2{color:#b45309;font-size:17px;margin-bottom:10px}
+.yellow-box p{font-size:14px;line-height:1.8;color:#78350f;margin-bottom:6px}
+
+.badge{display:inline-block;background:#eef2ff;color:#4338ca;border-radius:5px;padding:2px 8px;font-family:monospace;font-size:13px;margin:1px}
+.badge.red{background:#fee2e2;color:#dc2626}
+
+.timebar{display:flex;gap:6px;margin:12px 0}
+.timebar div{flex:1;border-radius:8px;padding:10px 4px;text-align:center;font-size:12px;color:#fff}
+.timebar .t1{background:#3b82f6}
+.timebar .t2{background:#8b5cf6}
+.timebar .t3{background:#16a34a}
+.timebar .t4{background:#f59e0b}
+.timebar .num{font-size:18px;font-weight:700;display:block}
+.timebar .label{opacity:.9}
+</style>
+</head>
+<body>
+
+<h1>🐍 Python考前速救</h1>
+<p class="sub">对照PDF：第n次实验实验手册.pdf · 按实验顺序排列</p>
+
+<!-- ========== 顶层急救骨架区 ========== -->
+<div class="red-box">
+  <h2>🔥 编程题4大骨架（先写这些骨架，每行都有分）</h2>
+  <div class="code"><span class="cm"># 1. 文件读写（第4次实验）</span>
+<span class="kw">with</span> <span class="kw">open</span>(<span class="st">'文件.txt'</span>, <span class="st">'r'</span>, encoding=<span class="st">'utf-8'</span>) <span class="kw">as</span> f:
+    lines = f.readlines()
+    <span class="cm"># 或 content = f.read()</span>
+
+<span class="cm"># 2. 循环+条件（第3次实验 — 最常考）</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(<span class="nm">10</span>):
+    <span class="kw">if</span> i % <span class="nm">2</span> == <span class="nm">0</span>:
+        print(i)
+
+<span class="cm"># 3. NumPy+Pandas（第5-6次实验）</span>
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+arr = np.random.randint(<span class="nm">0</span>,<span class="nm">100</span>,<span class="nm">9</span>).reshape(<span class="nm">3</span>,<span class="nm">3</span>)
+df = pd.DataFrame(arr, columns=[<span class="st">'A'</span>,<span class="st">'B'</span>,<span class="st">'C'</span>])
+print(df.describe())
+
+<span class="cm"># 4. 画图（第7次实验）</span>
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+x = np.arange(<span class="nm">0</span>, <span class="nm">10</span>, <span class="nm">1</span>)
+plt.plot(x, x**<span class="nm">2</span>+<span class="nm">10</span>, <span class="st">'-*r'</span>)
+plt.show()    <span class="cm"># ← 必须写</span></div>
+</div>
+
+<!-- ========== 第1次 ========== -->
+<div class="card">
+  <h2>📄 第1次实验：基础语法</h2>
+  <div class="exp">PDF：第一次实验实验手册.pdf</div>
+  <div class="row"><span class="key">变量赋值</span><span class="val"><span class="kw-inline">a = 10</span> · 右边给左边，变量名不能数字开头</span></div>
+  <div class="row"><span class="key">数据类型</span><span class="val"><span class="kw-inline">int</span>整数 / <span class="kw-inline">float</span>小数 / <span class="kw-inline">str</span>字符串 / <span class="kw-inline">bool</span>真假</span></div>
+  <div class="row"><span class="key">type/isinstance</span><span class="val"><span class="kw-inline">type(a)</span>看类型 · <span class="kw-inline">isinstance(a, int)</span>判断是不是整数</span></div>
+  <div class="row"><span class="key">字符串方法</span><span class="val"><span class="kw-inline">len()</span>长度 · <span class="kw-inline">.upper()</span>大写 · <span class="kw-inline">.find()</span>找位置 · <span class="kw-inline">round(数, 小数位)</span></span></div>
+  <div class="row"><span class="key">切片（必考）</span><span class="val"><span class="kw-inline">s[开始:结束:步长]</span> — 含开头<b>不</b>含结尾<br><span class="kw-inline">"012345"[1:4]</span> → "123"（不是"1234"！）</span></div>
+</div>
+
+<!-- ========== 第2次 ========== -->
+<div class="card">
+  <h2>📄 第2次实验：列表与元组 · 字典与集合</h2>
+  <div class="exp">PDF：第二次实验实验手册.pdf</div>
+  <div class="row"><span class="key">列表添加</span><span class="val"><span class="kw-inline">.append(值)</span>尾部加 · <span class="kw-inline">.insert(位置,值)</span>插中间</span></div>
+  <div class="row"><span class="key">列表删除</span><span class="val"><span class="kw-inline">.pop()</span>删最后并返回 · <span class="kw-inline">.remove(值)</span>删第一个匹配</span></div>
+  <div class="row"><span class="key">注意</span><span class="val"><span class="kw-inline">a.append(3)</span>返回<b>None</b>不是列表！</span></div>
+  <div class="row"><span class="key">列表推导式</span><span class="val"><span class="kw-inline">[x**2 for x in [1,2,3]]</span> → [1,4,9]</span></div>
+  <div class="row"><span class="key">字典遍历</span><span class="val"><span class="kw-inline">for k, v in d.items():</span> ← 常考填空</span></div>
+  <div class="row"><span class="key">集合运算</span><span class="val"><span class="kw-inline">&</span>交集 · <span class="kw-inline">|</span>并集 · <span class="kw-inline">-</span>差集</span></div>
+</div>
+
+<!-- ========== 第3次 ========== -->
+<div class="card">
+  <h2>📄 第3次实验：控制语句 + 函数</h2>
+  <div class="exp">PDF：第三次实验实验手册.pdf · ⭐ 编程大题高产区</div>
+  <div class="row"><span class="key">if条件</span><span class="val"><span class="kw-inline">if 条件:</span> → <span class="kw-inline">elif 条件:</span> → <span class="kw-inline">else:</span> ← 冒号不能漏</span></div>
+  <div class="row"><span class="key">for循环</span><span class="val"><span class="kw-inline">for i in range(5):</span> → i从0到4 · <span class="kw-inline">for x in [1,2,3]:</span>逐个取</span></div>
+  <div class="row"><span class="key">while循环</span><span class="val"><span class="kw-inline">while 条件:</span> → 里面一定要有 <span class="kw-inline">i += 1</span> 否则死循环</span></div>
+  <div class="row"><span class="key">range()</span><span class="val"><span class="kw-inline">range(开始, 结束, 步长)</span> — 不含结束值<br><span class="kw-inline">range(5)</span> → 0,1,2,3,4</span></div>
+  <div class="row"><span class="key">函数</span><span class="val"><span class="kw-inline">def 名(参数):</span> → 缩进写内容 → <span class="kw-inline">return 值</span></span></div>
+  <div class="row"><span class="key">lambda</span><span class="val"><span class="kw-inline">lambda x: x**2</span> — 一行函数，常用在map/filter里</span></div>
+</div>
+
+<!-- ========== 第4次 ========== -->
+<div class="card">
+  <h2>📄 第4次实验：目录及文件操作</h2>
+  <div class="exp">PDF：第四次实验实验手册.pdf · ⭐ 常考大题</div>
+  <div class="row"><span class="key">读文件'r'</span><span class="val"><span class="kw-inline">f.read()</span>全部读 · <span class="kw-inline">f.readlines()</span>成行列表 · <span class="kw-inline">f.readline()</span>读一行</span></div>
+  <div class="row"><span class="key">写文件'w'</span><span class="val"><span class="kw-inline">f.write('内容')</span> ← 覆盖写</span></div>
+  <div class="row"><span class="key">追加'a'</span><span class="val"><span class="kw-inline">f.write('内容\n')</span> ← 追加，\n是换行</span></div>
+  <div class="row"><span class="key">模板</span><span class="val"><span class="kw-inline">with open('文件.txt', 'r', encoding='utf-8') as f:</span></span></div>
+  <div class="row"><span class="key">os模块</span><span class="val"><span class="kw-inline">os.getcwd()</span>当前目录 · <span class="kw-inline">os.listdir()</span>列文件 · <span class="kw-inline">os.mkdir()</span>建文件夹</span></div>
+</div>
+
+<!-- ========== 第5次 ========== -->
+<div class="card">
+  <h2>📄 第5次实验：NumPy + Pandas</h2>
+  <div class="exp">PDF：第五次实验实验手册.pdf</div>
+  <div class="row"><span class="key">创建数组</span><span class="val"><span class="kw-inline">np.array([1,2,3])</span> · <span class="kw-inline">np.arange(1,10,2)</span></span></div>
+  <div class="row"><span class="key">特殊矩阵</span><span class="val"><span class="kw-inline">np.zeros((2,3))</span>全0 · <span class="kw-inline">np.ones((2,3))</span>全1 · <span class="kw-inline">np.eye(3)</span>单位阵</span></div>
+  <div class="row"><span class="key">随机数</span><span class="val"><span class="kw-inline">np.random.randint(1,100,9).reshape(3,3)</span> ← 常用组合</span></div>
+  <div class="row"><span class="key">数组属性</span><span class="val"><span class="kw-inline">.ndim</span>维数 · <span class="kw-inline">.shape</span>形状 · <span class="kw-inline">.size</span>个数 · <span class="kw-inline">.dtype</span>类型</span></div>
+  <div class="row"><span class="key">统计</span><span class="val"><span class="kw-inline">np.sum()</span> · <span class="kw-inline">np.mean()</span> · <span class="kw-inline">np.std()</span>标准差</span></div>
+  <div class="row"><span class="key">Pandas</span><span class="val"><span class="kw-inline">pd.DataFrame({'列':[值]})</span> · <span class="kw-inline">df['列']</span>取列 · <span class="kw-inline">df.iloc[0]</span>取第1行</span></div>
+</div>
+
+<!-- ========== 第6次 ========== -->
+<div class="card">
+  <h2>📄 第6次实验：排序与统计 · 数据清洗</h2>
+  <div class="exp">PDF：第六次实验实验手册.pdf</div>
+  <div class="row"><span class="key">CSV读写</span><span class="val"><span class="kw-inline">df.to_csv('文件.csv', index=False)</span> · <span class="kw-inline">pd.read_csv('文件.csv')</span></span></div>
+  <div class="row"><span class="key">排序</span><span class="val"><span class="kw-inline">df.sort_values('列名')</span> · <span class="kw-inline">np.sort(m1)</span></span></div>
+  <div class="row"><span class="key">分组</span><span class="val"><span class="kw-inline">df.groupby('列名').mean()</span> · <span class="kw-inline">.describe()</span>一键描述统计</span></div>
+  <div class="row"><span class="key">缺失值</span><span class="val"><span class="kw-inline">df.fillna(0)</span>填充 · <span class="kw-inline">df.dropna()</span>删除</span></div>
+  <div class="row"><span class="key">条件新列</span><span class="val"><span class="kw-inline">df['新列'] = df['列'].apply(lambda x: ...)</span></span></div>
+</div>
+
+<!-- ========== 第7次 ========== -->
+<div class="card">
+  <h2>📄 第7次实验：Matplotlib画图</h2>
+  <div class="exp">PDF：第七次实验实验手册.pdf</div>
+  <div class="row"><span class="key">折线图</span><span class="val"><span class="kw-inline">plt.plot(x, y, '--*r')</span></span></div>
+  <div class="row"><span class="key">散点/柱状</span><span class="val"><span class="kw-inline">plt.scatter(x, y)</span> · <span class="kw-inline">plt.bar(x, y)</span></span></div>
+  <div class="row"><span class="key">修饰</span><span class="val"><span class="kw-inline">plt.xlabel()</span> · <span class="kw-inline">plt.ylabel()</span> · <span class="kw-inline">plt.title()</span> · <span class="kw-inline">plt.legend()</span></span></div>
+  <div class="row"><span class="key">必写</span><span class="val"><span class="kw-inline" style="color:#dc2626;font-weight:700">plt.show()</span> ← 不写出不来图</span></div>
+
+  <p style="margin-top:8px;font-size:13px;color:#888;background:#f8f8f8;border-radius:8px;padding:10px">
+  🎨 线形格式：<span class="kw-inline">'-*r'</span> = 实线+星点+红色<br>
+  颜色：r红 g绿 b蓝 y黄 k黑 · 线形：-实线 --虚线 :点线</p>
+</div>
+
+<!-- ========== 考场急救 ========== -->
+<div class="yellow-box">
+  <h2>🚑 考场急救</h2>
+
+  <p style="font-weight:600">⏱ 时间分配</p>
+  <div class="timebar">
+    <div class="t1"><span class="num">30min</span><span class="label">阅读题</span></div>
+    <div class="t2"><span class="num">30min</span><span class="label">填空题</span></div>
+    <div class="t3"><span class="num">70min</span><span class="label">编程题</span></div>
+    <div class="t4"><span class="num">20min</span><span class="label">检查</span></div>
+  </div>
+
+  <p style="font-weight:600;margin-top:14px">📝 填空题高频答案（看到空先想这些词）</p>
+  <p>
+    <span class="badge">.append()</span>
+    <span class="badge">.pop()</span>
+    <span class="badge">.items()</span>
+    <span class="badge">range()</span>
+    <span class="badge">.reshape()</span>
+    <span class="badge">.describe()</span>
+    <span class="badge">.groupby()</span>
+    <span class="badge">encoding='utf-8'</span>
+    <span class="badge red">if 条件:</span>
+    <span class="badge red">else:</span>
+    <span class="badge red">def 函数(参数):</span>
+    <span class="badge red">return</span>
+    <span class="badge">with open()</span>
+    <span class="badge">import numpy as np</span>
+    <span class="badge">plt.plot()</span>
+    <span class="badge">plt.show()</span>
+  </p>
+
+  <p style="font-weight:600;margin-top:14px">❌ 最冤的低级错误</p>
+  <p>
+  • <b>漏冒号</b>：if/for/def/while/else后面写<b>：</b><br>
+  • <b>大小写</b>：Print≠print，True≠true<br>
+  • <b>忘引号</b>：字符串一定要配对" "<br>
+  • <b>忘了plt.show()</b>：画了不显示
+  </p>
+
+  <p style="font-weight:600;margin-top:14px">📖 PDF随便翻！看到类似代码直接抄</p>
+  <p style="text-align:center;margin-top:8px;font-size:15px;font-weight:700;color:#b45309">
+  🅰️ A卷B卷只是顺序不同，内容一样，别慌
+  </p>
+</div>
+
+</body>
+</html>
